@@ -48,6 +48,7 @@ module "db_pg" {
   region            = var.region
   tier              = "db-f1-micro"
   private_network   = module.vpc.vpc_self_link
+  enable_private_service_connection = true
   db_name           = var.db_schema
   db_username       = var.db_username
   db_password       = var.db_password
@@ -62,6 +63,7 @@ module "db_mysql" {
   region            = var.region
   tier              = "db-f1-micro"
   private_network   = module.vpc.vpc_self_link
+  enable_private_service_connection = false
   db_name           = "demo_db"
   db_username       = var.db_username
   db_password       = var.db_password
@@ -136,6 +138,27 @@ module "mono_engine" {
     {
       name  = "MEGA_REDIS__URL"
       value = "redis://${module.redis.host}:${module.redis.port}"
+    },
+  ]
+
+  volumes = [
+    {
+      name       = "mega-filestore"
+      nfs_server = module.filestore.ip_address
+      nfs_path   = "/${module.filestore.file_share_name}"
+    }
+  ]
+
+  volume_mounts = [
+    {
+      name       = "mega-filestore"
+      mount_path = "/opt/mega/vault"
+      read_only  = false
+    },
+    {
+      name       = "mega-filestore"
+      mount_path = "/opt/mega/etc"
+      read_only  = false
     },
   ]
 }

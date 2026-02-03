@@ -28,6 +28,17 @@ resource "kubernetes_deployment" "this" {
       }
 
       spec {
+        dynamic "volume" {
+          for_each = var.volumes
+          content {
+            name = volume.value.name
+            nfs {
+              server = volume.value.nfs_server
+              path   = volume.value.nfs_path
+            }
+          }
+        }
+
         container {
           name  = var.name
           image = var.image
@@ -37,6 +48,15 @@ resource "kubernetes_deployment" "this" {
           }
 
           env = var.env
+
+          dynamic "volume_mount" {
+            for_each = var.volume_mounts
+            content {
+              name       = volume_mount.value.name
+              mount_path = volume_mount.value.mount_path
+              read_only  = volume_mount.value.read_only
+            }
+          }
 
           resources {
             limits   = local.limits

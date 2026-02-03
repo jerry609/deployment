@@ -13,3 +13,7 @@ output "redis_endpoint" {
 output "gcs_bucket" {
   value = module.gcs.bucket_name
 }
+
+output "gke_cluster_name" {
+  value = module.gke.cluster_name
+}

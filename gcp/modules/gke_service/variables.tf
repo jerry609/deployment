@@ -25,6 +25,26 @@ variable "env" {
   description = "Environment variables"
 }
 
+variable "volumes" {
+  type = list(object({
+    name       = string
+    nfs_server = string
+    nfs_path   = string
+  }))
+  default     = []
+  description = "Pod volumes (NFS only)"
+}
+
+variable "volume_mounts" {
+  type = list(object({
+    name       = string
+    mount_path = string
+    read_only  = bool
+  }))
+  default     = []
+  description = "Container volume mounts"
+}
+
 variable "replicas" {
   type        = number
   default     = 1

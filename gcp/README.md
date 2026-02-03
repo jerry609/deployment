@@ -52,6 +52,7 @@ terraform apply
 - The GKE Ingress uses a global static IP and ManagedCertificate. You must point DNS
   records (A/AAAA) for `${base_domain}` subdomains to the `ingress_ip` output.
 - Filestore is provisioned for shared storage. Mounting it inside pods requires a CSI driver
-  or a custom deployment step (not included here).
+  or a custom deployment step. This scaffold mounts Filestore via NFS in the mono-engine
+  deployment (see `gcp/envs/dev/main.tf`).
 - Orion server logging is configured as S3-compatible by default. For GCS, use HMAC keys
   (`s3_key`/`s3_secret_key`) or switch to local logging if preferred.
