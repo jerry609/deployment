@@ -42,50 +42,50 @@ module "filestore" {
 }
 
 module "db_pg" {
-  source            = "../../modules/cloud_sql"
-  name              = "${var.app_suffix}-mega-postgres"
-  database_version  = "POSTGRES_17"
-  region            = var.region
-  tier              = "db-f1-micro"
-  private_network   = module.vpc.vpc_self_link
+  source                            = "../../modules/cloud_sql"
+  name                              = "${var.app_suffix}-mega-postgres"
+  database_version                  = "POSTGRES_17"
+  region                            = var.region
+  tier                              = "db-f1-micro"
+  private_network                   = module.vpc.vpc_self_link
   enable_private_service_connection = true
-  db_name           = var.db_schema
-  db_username       = var.db_username
-  db_password       = var.db_password
-  enable_public_ip  = false
+  db_name                           = var.db_schema
+  db_username                       = var.db_username
+  db_password                       = var.db_password
+  enable_public_ip                  = false
 }
 
 module "db_mysql" {
-  count             = var.enable_mysql ? 1 : 0
-  source            = "../../modules/cloud_sql"
-  name              = "${var.app_suffix}-mega-mysql"
-  database_version  = "MYSQL_8_0"
-  region            = var.region
-  tier              = "db-f1-micro"
-  private_network   = module.vpc.vpc_self_link
+  count                             = var.enable_mysql ? 1 : 0
+  source                            = "../../modules/cloud_sql"
+  name                              = "${var.app_suffix}-mega-mysql"
+  database_version                  = "MYSQL_8_0"
+  region                            = var.region
+  tier                              = "db-f1-micro"
+  private_network                   = module.vpc.vpc_self_link
   enable_private_service_connection = false
-  db_name           = "demo_db"
-  db_username       = var.db_username
-  db_password       = var.db_password
-  enable_public_ip  = false
+  db_name                           = "demo_db"
+  db_username                       = var.db_username
+  db_password                       = var.db_password
+  enable_public_ip                  = false
 }
 
 module "redis" {
-  source      = "../../modules/redis"
-  name        = "${var.app_suffix}-mega-redis"
-  region      = var.region
-  network     = module.vpc.vpc_self_link
+  source         = "../../modules/redis"
+  name           = "${var.app_suffix}-mega-redis"
+  region         = var.region
+  network        = module.vpc.vpc_self_link
   memory_size_gb = 1
 }
 
 module "gke" {
-  source       = "../../modules/gke"
-  name         = "${var.app_suffix}-mega-gke"
-  region       = var.region
-  network      = module.vpc.vpc_self_link
-  subnetwork   = module.vpc.private_subnet_self_links[0]
-  node_count   = 2
-  node_tags    = ["mega-gke"]
+  source     = "../../modules/gke"
+  name       = "${var.app_suffix}-mega-gke"
+  region     = var.region
+  network    = module.vpc.vpc_self_link
+  subnetwork = module.vpc.private_subnet_self_links[0]
+  node_count = 2
+  node_tags  = ["mega-gke"]
 }
 
 data "google_container_cluster" "gke" {

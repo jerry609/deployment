@@ -8,7 +8,7 @@ locals {
   }
 }
 
-resource "kubernetes_deployment" "this" {
+resource "kubernetes_deployment_v1" "this" {
   metadata {
     name      = var.name
     namespace = var.namespace
@@ -47,7 +47,13 @@ resource "kubernetes_deployment" "this" {
             container_port = var.container_port
           }
 
-          env = var.env
+          dynamic "env" {
+            for_each = var.env
+            content {
+              name  = env.value.name
+              value = env.value.value
+            }
+          }
 
           dynamic "volume_mount" {
             for_each = var.volume_mounts
@@ -68,7 +74,7 @@ resource "kubernetes_deployment" "this" {
   }
 }
 
-resource "kubernetes_service" "this" {
+resource "kubernetes_service_v1" "this" {
   metadata {
     name      = var.name
     namespace = var.namespace
@@ -102,7 +108,7 @@ resource "kubernetes_horizontal_pod_autoscaler_v2" "this" {
     scale_target_ref {
       api_version = "apps/v1"
       kind        = "Deployment"
-      name        = kubernetes_deployment.this.metadata[0].name
+      name        = kubernetes_deployment_v1.this.metadata[0].name
     }
 
     metric {

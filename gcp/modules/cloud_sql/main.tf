@@ -15,9 +15,9 @@ resource "google_service_networking_connection" "private_vpc_connection" {
 }
 
 resource "google_sql_database_instance" "this" {
-  name             = var.name
-  database_version = var.database_version
-  region           = var.region
+  name                = var.name
+  database_version    = var.database_version
+  region              = var.region
   deletion_protection = var.deletion_protection
 
   settings {
@@ -36,9 +36,7 @@ resource "google_sql_database_instance" "this" {
     }
   }
 
-  depends_on = var.enable_private_service_connection
-    ? [google_service_networking_connection.private_vpc_connection]
-    : []
+  depends_on = [google_service_networking_connection.private_vpc_connection]
 }
 
 resource "google_sql_database" "db" {
